@@ -1,8 +1,10 @@
+import { useI18n } from "../../hooks/useI18n.js";
 import styles from "./Figures.module.css";
 
 // Three 20-minute periods; with `overtime`, open-ended 20-minute playoff OT periods follow.
 export function PeriodsFigure({ overtime = false }) {
-  const regular = ["שליש 1", "שליש 2", "שליש 3"];
+  const { t } = useI18n();
+  const regular = [1, 2, 3].map((n) => t("periods.n", { n }));
   return (
     <div className={styles.board}>
       <ol className={styles.periods}>
@@ -14,12 +16,12 @@ export function PeriodsFigure({ overtime = false }) {
         ))}
         {overtime ? (
           <li className={`${styles.period} ${styles.ot}`}>
-            <span className={styles.periodName}>הארכות</span>
+            <span className={styles.periodName}>{t("periods.ot")}</span>
             <span className={`${styles.periodTime} ltr`}>20:00</span>
           </li>
         ) : null}
       </ol>
-      <span className={styles.boardLabel}>{overtime ? "עד השער הראשון" : "השעון עוצר בכל שריקה"}</span>
+      <span className={styles.boardLabel}>{overtime ? t("periods.untilGoal") : t("periods.clockStops")}</span>
     </div>
   );
 }

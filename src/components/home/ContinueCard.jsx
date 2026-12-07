@@ -1,19 +1,21 @@
-import { getUnit } from "../../content/units.js";
-import { getLesson } from "../../content/lessons/index.js";
+import { useContent } from "../../hooks/useContent.js";
+import { useI18n } from "../../hooks/useI18n.js";
 import { ROUTES } from "../../config/routes.js";
 import { href } from "../../hooks/useHashRoute.js";
 import { Button } from "../ui/Button.jsx";
 import styles from "./ContinueCard.module.css";
 
 export function ContinueCard({ unitId, savedStep }) {
+  const { getUnit, getLesson } = useContent();
+  const { t, tx } = useI18n();
   if (!unitId) {
     return (
       <section className={styles.card}>
         <div className={styles.text}>
-          <h2 className={styles.title}>סיימת את כל היחידות</h2>
-          <span className={styles.sub}>אפשר להמשיך לתרגל</span>
+          <h2 className={styles.title}>{t("continue.done")}</h2>
+          <span className={styles.sub}>{t("continue.doneSub")}</span>
         </div>
-        <Button href={href(ROUTES.quiz("mixed"))}>חידון מעורב</Button>
+        <Button href={href(ROUTES.quiz("mixed"))}>{t("continue.mixed")}</Button>
       </section>
     );
   }
@@ -27,15 +29,13 @@ export function ContinueCard({ unitId, savedStep }) {
         <h2 className={styles.title}>{unit.title}</h2>
         <span className={styles.sub}>
           {started ? (
-            <>
-              צעד <span className="ltr">{savedStep + 1}</span> מתוך <span className="ltr">{total}</span>
-            </>
+            tx("continue.step", { a: savedStep + 1, b: total })
           ) : (
-            `יחידה ${unit.num}`
+            t("unit.n", { n: unit.num })
           )}
         </span>
       </div>
-      <Button href={href(ROUTES.lesson(unitId))}>{started ? "להמשיך" : "להתחיל"}</Button>
+      <Button href={href(ROUTES.lesson(unitId))}>{started ? t("continue.resume") : t("continue.start")}</Button>
     </section>
   );
 }

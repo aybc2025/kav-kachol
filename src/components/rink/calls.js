@@ -1,14 +1,14 @@
-// What each scene `call` means: the label under the rink and its tone.
+// The tone of each scene `call` (the label itself comes from the i18n keys "call.<name>").
 // tone: "bad" (whistle / violation, red), "ok" (play on, green), "info" (neutral).
 export const CALLS = {
-  offside: { text: "שריקה: נבדל", tone: "bad" },
-  onside: { text: "לא נבדל", tone: "ok" },
-  icing: { text: "שריקה: איסינג", tone: "bad" },
-  noicing: { text: "אין איסינג", tone: "ok" },
-  goal: { text: "שער", tone: "ok" },
-  nogoal: { text: "השער נפסל", tone: "bad" },
-  delayed: { text: "יד מורמת: ממתינים", tone: "info" },
-  penalty: { text: "עונש", tone: "bad" },
+  offside: { tone: "bad" },
+  onside: { tone: "ok" },
+  icing: { tone: "bad" },
+  noicing: { tone: "ok" },
+  goal: { tone: "ok" },
+  nogoal: { tone: "bad" },
+  delayed: { tone: "info" },
+  penalty: { tone: "bad" },
 };
 
 export function isViolation(call) {

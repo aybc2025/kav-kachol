@@ -1,5 +1,6 @@
 import { Scene } from "../rink/Scene.jsx";
 import { SignalFigure } from "../signals/SignalFigure.jsx";
+import { useI18n } from "../../hooks/useI18n.js";
 import { OptionButton } from "./OptionButton.jsx";
 import styles from "./QuestionCard.module.css";
 
@@ -7,6 +8,7 @@ import styles from "./QuestionCard.module.css";
 const isShort = (options) => options.every((o) => o.length <= 14);
 
 export function QuestionCard({ question, selected, onChoose }) {
+  const { t } = useI18n();
   const answered = selected !== null;
   return (
     <div className={styles.card}>
@@ -21,7 +23,7 @@ export function QuestionCard({ question, selected, onChoose }) {
           <SignalFigure id={question.signal} />
         </div>
       ) : null}
-      <div className={`${styles.options} ${isShort(question.options) ? styles.two : ""}`} role="group" aria-label="תשובות">
+      <div className={`${styles.options} ${isShort(question.options) ? styles.two : ""}`} role="group" aria-label={t("quiz.answers")}>
         {question.options.map((text, i) => {
           let state = "idle";
           if (answered) {

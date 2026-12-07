@@ -1,12 +1,13 @@
 import { useCallback, useState } from "react";
-import { getQuiz, ALL_QUESTIONS, getQuestionsByIds } from "../content/quizzes/index.js";
+import { useContent } from "./useContent.js";
 import { MIXED_QUIZ_LENGTH } from "../config/constants.js";
 import { shuffle, sample } from "../lib/shuffle.js";
 import { useProgress } from "./useProgress.jsx";
 
 // mode: a unit id, "mixed" (random across all units) or "missed" (practice past mistakes).
-function buildQuestions(mode, missed) {
-  if (mode === "mixed") return sample(ALL_QUESTIONS, MIXED_QUIZ_LENGTH);
+function buildQuestions(content, mode, missed) {
+  const { getQuiz, allQuestions, getQuestionsByIds } = content;
+  if (mode === "mixed") return sample(allQuestions, MIXED_QUIZ_LENGTH);
   if (mode === "missed") return shuffle(getQuestionsByIds(missed));
   const unitQuiz = getQuiz(mode);
   return unitQuiz ? shuffle(unitQuiz) : [];
@@ -14,7 +15,9 @@ function buildQuestions(mode, missed) {
 
 export function useQuiz(mode) {
   const { progress, recordQuiz } = useProgress();
-  const [questions, setQuestions] = useState(() => buildQuestions(mode, progress.missed));
+  const content = useContent();
+  // Built once per visit: the language can only change on the settings screen, which unmounts the quiz.
+  const [questions, setQuestions] = useState(() => buildQuestions(content, mode, progress.missed));
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState(null);
   const [results, setResults] = useState([]); // [{ id, correct }]

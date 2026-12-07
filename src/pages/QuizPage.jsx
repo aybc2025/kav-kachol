@@ -1,5 +1,6 @@
 import { useQuiz } from "../hooks/useQuiz.js";
-import { getUnit, nextUnit } from "../content/units.js";
+import { useContent } from "../hooks/useContent.js";
+import { useI18n } from "../hooks/useI18n.js";
 import { ROUTES } from "../config/routes.js";
 import { href } from "../hooks/useHashRoute.js";
 import { TopBar } from "../components/layout/TopBar.jsx";
@@ -13,23 +14,25 @@ import { EmptyQuiz } from "../components/quiz/EmptyQuiz.jsx";
 import styles from "./FocusPage.module.css";
 import q from "./QuizPage.module.css";
 
-function describe(mode) {
-  if (mode === "mixed") return { title: "חידון מעורב", primary: { label: "לחידון נוסף", href: href(ROUTES.quizHub) } };
-  if (mode === "missed") return { title: "תרגול טעויות", primary: { label: "לרשימת החידונים", href: href(ROUTES.quizHub) } };
+function describe(mode, { t, getUnit, nextUnit }) {
+  if (mode === "mixed") return { title: t("quiz.mixed"), primary: { label: t("quiz.another"), href: href(ROUTES.quizHub) } };
+  if (mode === "missed") return { title: t("quiz.missed"), primary: { label: t("quiz.list"), href: href(ROUTES.quizHub) } };
   const unit = getUnit(mode);
   const next = nextUnit(mode);
   return {
-    title: unit ? `חידון ${unit.title}` : "חידון",
+    title: unit ? t("quiz.unitTitle", { title: unit.title }) : t("quiz.title"),
     primary: next
-      ? { label: `ליחידה ${next.num}`, href: href(ROUTES.lesson(next.id)) }
-      : { label: "לדף הבית", href: href(ROUTES.home) },
+      ? { label: t("quiz.toNext", { n: next.num }), href: href(ROUTES.lesson(next.id)) }
+      : { label: t("quiz.toHome"), href: href(ROUTES.home) },
   };
 }
 
 export function QuizPage({ mode }) {
   const quiz = useQuiz(mode);
-  const { title, primary } = describe(mode);
-  const close = <IconButton icon="close" label="סגירה" href={href(ROUTES.quizHub)} />;
+  const { getUnit, nextUnit } = useContent();
+  const { t, tx } = useI18n();
+  const { title, primary } = describe(mode, { t, getUnit, nextUnit });
+  const close = <IconButton icon="close" label={t("common.close")} href={href(ROUTES.quizHub)} />;
 
   if (quiz.total === 0) {
     return (
@@ -62,14 +65,10 @@ export function QuizPage({ mode }) {
       <TopBar start={close} title={title} />
       <main className={styles.content}>
         <div className={q.head}>
-          <span>
-            שאלה <span className="ltr">{quiz.index + 1}</span> מתוך <span className="ltr">{quiz.total}</span>
-          </span>
-          <span>
-            <span className="ltr">{quiz.correctCount}</span> נכונות
-          </span>
+          <span>{tx("quiz.question", { a: quiz.index + 1, b: quiz.total })}</span>
+          <span>{tx("quiz.correctN", { n: quiz.correctCount })}</span>
         </div>
-        <ProgressBar value={quiz.index + (quiz.answered ? 1 : 0)} max={quiz.total} label="התקדמות בחידון" />
+        <ProgressBar value={quiz.index + (quiz.answered ? 1 : 0)} max={quiz.total} label={t("quiz.progress")} />
         <div className={q.body}>
           <QuestionCard question={quiz.question} selected={quiz.selected} onChoose={quiz.choose} />
           {quiz.answered ? <AnswerFeedback correct={quiz.isCorrect} explain={quiz.question.explain} /> : null}
@@ -77,7 +76,7 @@ export function QuizPage({ mode }) {
       </main>
       {quiz.answered ? (
         <footer className={`${styles.actions} ${styles.single}`}>
-          <Button onClick={quiz.next}>{quiz.index === quiz.total - 1 ? "לתוצאה" : "לשאלה הבאה"}</Button>
+          <Button onClick={quiz.next}>{quiz.index === quiz.total - 1 ? t("quiz.toResult") : t("quiz.nextQuestion")}</Button>
         </footer>
       ) : null}
     </div>

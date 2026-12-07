@@ -1,10 +1,13 @@
-import { CATEGORIES } from "../../content/glossary.js";
+import { useContent } from "../../hooks/useContent.js";
+import { useI18n } from "../../hooks/useI18n.js";
 import styles from "./CategoryChips.module.css";
 
 export function CategoryChips({ value, onChange }) {
+  const { categories } = useContent();
+  const { t } = useI18n();
   return (
-    <div className={styles.chips} role="group" aria-label="סינון לפי נושא">
-      {CATEGORIES.map((c) => (
+    <div className={styles.chips} role="group" aria-label={t("glossary.filter")}>
+      {categories.map((c) => (
         <button
           key={c.id}
           type="button"

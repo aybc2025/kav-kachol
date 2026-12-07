@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { getLesson } from "../content/lessons/index.js";
+import { useContent } from "./useContent.js";
 import { useProgress } from "./useProgress.jsx";
 
 export function useLesson(unitId) {
-  const lesson = useMemo(() => getLesson(unitId), [unitId]);
+  const { getLesson } = useContent();
+  const lesson = useMemo(() => getLesson(unitId), [getLesson, unitId]);
   const { progress, markStep, completeUnit } = useProgress();
 
   const [step, setStep] = useState(() => {
