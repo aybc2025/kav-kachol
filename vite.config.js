@@ -51,11 +51,12 @@ export default defineConfig({
         // Explicit app identity. Without it Chrome uses start_url, and a stale record from an
         // earlier install attempt made Android report "already installed" with no app present.
         id: `${BASE}app`,
-        name: 'קו כחול — חוקי ההוקי',
-        short_name: 'קו כחול',
-        description: 'לימוד חוקי הוקי קרח בעברית',
-        lang: 'he',
-        dir: 'rtl',
+        // One installed name for everyone: the manifest can't follow the in-app language setting.
+        name: 'Blue Line — Hockey Rules',
+        short_name: 'Blue Line',
+        description: 'Learn the rules of ice hockey, step by step',
+        lang: 'en',
+        dir: 'ltr',
         start_url: BASE,
         scope: BASE,
         display: 'standalone',

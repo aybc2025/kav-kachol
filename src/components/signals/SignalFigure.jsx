@@ -1,5 +1,7 @@
 import { useId } from "react";
-import { getSignal, NEUTRAL_ARMS } from "../../content/signals.js";
+import { NEUTRAL_ARMS } from "../../content/signals.js";
+import { useContent } from "../../hooks/useContent.js";
+import { useI18n } from "../../hooks/useI18n.js";
 import styles from "./SignalFigure.module.css";
 
 // A geometric pictogram of an official in a striped jersey — a sign, not an illustration.
@@ -12,10 +14,12 @@ const MOTION = {
 };
 
 export function SignalFigure({ id, size = "md" }) {
+  const { getSignal } = useContent();
+  const { t } = useI18n();
   const signal = id === "neutral" ? null : getSignal(id);
   const arms = signal?.arms ?? NEUTRAL_ARMS;
   const patternId = `stripes${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const label = signal ? `סימן ${signal.he}` : "שופט";
+  const label = signal ? t("signals.of", { name: signal.title }) : t("signals.referee");
   return (
     <svg className={`${styles.fig} ${styles[size]}`} viewBox="0 0 100 120" role="img" aria-label={label}>
       <defs>

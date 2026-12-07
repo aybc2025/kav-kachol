@@ -1,20 +1,22 @@
+import { useI18n } from "../../hooks/useI18n.js";
 import styles from "./Figures.module.css";
 
 const ROWS = [
-  { result: "ניצחון", points: 2 },
-  { result: "הפסד בהארכה או בשוטאאוט", points: 1 },
-  { result: "הפסד בזמן החוקי", points: 0 },
+  { key: "points.win", points: 2 },
+  { key: "points.otLoss", points: 1 },
+  { key: "points.regLoss", points: 0 },
 ];
 
 export function PointsFigure() {
+  const { t } = useI18n();
   return (
     <div className={styles.board}>
       <table className={styles.points}>
-        <caption className="visually-hidden">נקודות בטבלת ה-NHL</caption>
+        <caption className="visually-hidden">{t("points.caption")}</caption>
         <tbody>
           {ROWS.map((row) => (
-            <tr key={row.result}>
-              <th scope="row">{row.result}</th>
+            <tr key={row.key}>
+              <th scope="row">{t(row.key)}</th>
               <td className="ltr">{row.points}</td>
             </tr>
           ))}

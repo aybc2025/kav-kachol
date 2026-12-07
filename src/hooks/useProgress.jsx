@@ -1,6 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { loadProgress, saveProgress, clearProgress, emptyProgress } from "../lib/storage.js";
 import { UNITS } from "../content/units.js";
+import { DIRS } from "../i18n/index.js";
+import en from "../i18n/messages.en.js";
+import he from "../i18n/messages.he.js";
 
 const ProgressContext = createContext(null);
 
@@ -12,6 +15,18 @@ export function ProgressProvider({ children }) {
   useEffect(() => {
     document.documentElement.dataset.text = progress.settings.textSize;
   }, [progress.settings.textSize]);
+
+  // The document language and direction follow the setting: this drives RTL/LTR layout in CSS,
+  // screen-reader pronunciation and the browser tab title. Layout effect: no flash of the wrong direction.
+  const lang = progress.settings.lang;
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.lang = lang;
+    root.dir = DIRS[lang];
+    const messages = lang === "he" ? he : en;
+    document.title = messages["app.docTitle"];
+    document.querySelector('meta[name="description"]')?.setAttribute("content", messages["app.description"]);
+  }, [lang]);
 
   const markStep = useCallback((unitId, step) => {
     setProgress((p) => {
@@ -48,14 +63,18 @@ export function ProgressProvider({ children }) {
     setProgress((p) => ({ ...p, settings: { ...p.settings, textSize } }));
   }, []);
 
+  const setLang = useCallback((lang) => {
+    setProgress((p) => ({ ...p, settings: { ...p.settings, lang } }));
+  }, []);
+
   const reset = useCallback(() => {
     clearProgress();
     setProgress((p) => ({ ...emptyProgress(), settings: p.settings }));
   }, []);
 
   const value = useMemo(
-    () => ({ progress, markStep, completeUnit, recordQuiz, setTextSize, reset, ...summarize(progress) }),
-    [progress, markStep, completeUnit, recordQuiz, setTextSize, reset]
+    () => ({ progress, markStep, completeUnit, recordQuiz, setTextSize, setLang, reset, ...summarize(progress) }),
+    [progress, markStep, completeUnit, recordQuiz, setTextSize, setLang, reset]
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

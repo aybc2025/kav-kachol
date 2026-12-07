@@ -1,10 +1,11 @@
 import { STORAGE_KEY, PROGRESS_VERSION } from "../config/constants.js";
 import { UNITS } from "../content/units.js";
+import { DEFAULT_LANG, isLang } from "../i18n/index.js";
 
 const UNIT_IDS = new Set(UNITS.map((u) => u.id));
 
 export function emptyProgress() {
-  return { version: PROGRESS_VERSION, units: {}, quiz: {}, missed: [], lastUnit: null, settings: { textSize: "md" } };
+  return { version: PROGRESS_VERSION, units: {}, quiz: {}, missed: [], lastUnit: null, settings: { textSize: "md", lang: DEFAULT_LANG } };
 }
 
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -35,8 +36,9 @@ export function sanitize(raw) {
     clean.missed = raw.missed.filter((x) => typeof x === "string" && x.length < 64).slice(0, 200);
   }
   if (UNIT_IDS.has(raw.lastUnit)) clean.lastUnit = raw.lastUnit;
-  if (isObj(raw.settings) && (raw.settings.textSize === "md" || raw.settings.textSize === "lg")) {
-    clean.settings.textSize = raw.settings.textSize;
+  if (isObj(raw.settings)) {
+    if (raw.settings.textSize === "md" || raw.settings.textSize === "lg") clean.settings.textSize = raw.settings.textSize;
+    if (isLang(raw.settings.lang)) clean.settings.lang = raw.settings.lang;
   }
   return clean;
 }

@@ -1,4 +1,3 @@
-export const APP_NAME = 'קו כחול';
 export const APP_VERSION = '1.0.0';
 
 // Bump the suffix when the progress shape changes; old data is then ignored, not crashed on.

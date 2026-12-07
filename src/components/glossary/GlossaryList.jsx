@@ -7,10 +7,12 @@ export function GlossaryList({ terms, onOpen }) {
         <li key={t.id}>
           <button type="button" className={styles.item} onClick={() => onOpen(t.id)}>
             <span className={styles.head}>
-              <span className={styles.he}>{t.he}</span>
-              <span className={styles.en} lang="en">
-                {t.en}
-              </span>
+              <span className={styles.he}>{t.title}</span>
+              {t.alt ? (
+                <span className={styles.en} lang="en">
+                  {t.alt}
+                </span>
+              ) : null}
             </span>
             <span className={styles.short}>{t.short}</span>
           </button>

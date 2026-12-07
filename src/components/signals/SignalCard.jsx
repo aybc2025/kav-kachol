@@ -6,10 +6,12 @@ export function SignalCard({ signal, onOpen }) {
     <li>
       <button type="button" className={styles.card} onClick={() => onOpen(signal.id)}>
         <SignalFigure id={signal.id} size="sm" />
-        <span className={styles.he}>{signal.he}</span>
-        <span className={styles.en} lang="en">
-          {signal.en}
-        </span>
+        <span className={styles.he}>{signal.title}</span>
+        {signal.alt ? (
+          <span className={styles.en} lang="en">
+            {signal.alt}
+          </span>
+        ) : null}
       </button>
     </li>
   );

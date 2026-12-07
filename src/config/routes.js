@@ -11,10 +11,10 @@ export const ROUTES = {
 };
 
 export const TABS = [
-  { key: 'learn', label: 'לימוד', path: ROUTES.home, icon: 'rink' },
-  { key: 'quiz', label: 'חידון', path: ROUTES.quizHub, icon: 'question' },
-  { key: 'glossary', label: 'מילון', path: ROUTES.glossary, icon: 'book' },
-  { key: 'signals', label: 'שופטים', path: ROUTES.signals, icon: 'whistle' },
+  { key: 'learn', labelKey: 'tab.learn', path: ROUTES.home, icon: 'rink' },
+  { key: 'quiz', labelKey: 'tab.quiz', path: ROUTES.quizHub, icon: 'question' },
+  { key: 'glossary', labelKey: 'tab.glossary', path: ROUTES.glossary, icon: 'book' },
+  { key: 'signals', labelKey: 'tab.signals', path: ROUTES.signals, icon: 'whistle' },
 ];
 
 // Turns a hash path into { name, params }. Unknown paths fall back to home.
